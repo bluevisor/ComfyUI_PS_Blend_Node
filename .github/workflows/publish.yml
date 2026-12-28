@@ -14,11 +14,14 @@ permissions:
 jobs:
   publish-node:
     name: Publish Custom Node to registry
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux-x64]
     if: ${{ github.repository_owner == 'bluevisor' }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Publish Custom Node
         uses: Comfy-Org/publish-node-action@v1
         with:
